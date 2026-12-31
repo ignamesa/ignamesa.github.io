@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ignacio Mesa, editor de video</title>
+<meta name="claude:search" content="Portafolio de un editor de video. Muestra seis trabajos en tarjetas con adelanto mudo; al tocar una se abre el video con sonido y una lista de momentos que saltan al segundo exacto. Incluye servicios, forma de trabajar y contacto. Fondo negro con luz roja y títulos con serifa. También: portfolio, reel, showreel, página personal.">
+<meta name="description" content="Portafolio de Ignacio Mesa, editor de video: reels, clips de podcast, motion graphics y videos para YouTube y anuncios.">
+<link rel="canonical" href="https://ignamesa.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ignamesa.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Ignacio Mesa, editor de video">
+<meta property="og:description" content="Reels, clips de podcast, motion graphics y videos para YouTube y anuncios.">
+<meta property="og:image" content="https://ignamesa.github.io/media/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#050203">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e3101f'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Gloock&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --negro:#050203; --rojo:#e3101f; --tinta:#fff; --suave:#c9bcbe; --linea:#ffffff2e;
+  --lado:max(5vw,18px); --radio:16px;
+  --serif:Gloock,"Times New Roman",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;background:var(--negro)}
+body{margin:0;color:var(--tinta);font:400 17px/1.6 Montserrat,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+/* La luz roja queda fija y el contenido pasa por encima */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(52vw 78vh at 74% 6%,#9c0614 0%,#5f030d 38%,#0000 74%),
+  radial-gradient(34vw 60vh at -4% 46%,#6d0410 0%,#2f0207 48%,#0000 76%),
+  radial-gradient(46vw 46vh at 48% 112%,#5a030c 0%,#0000 72%),
+  var(--negro)}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+video{display:block;width:100%;background:#000}
+[hidden]{display:none!important}
+.ancho{max-width:1240px;margin-inline:auto}
+.banda{padding:clamp(72px,10vw,150px) var(--lado) 0}
+
+/* Menú */
+.menu{position:sticky;top:0;z-index:5;background:#000;padding:0 var(--lado)}
+.menu .ancho{display:flex;align-items:center;gap:0 28px;min-height:62px}
+.menu strong{margin-right:auto;font:400 1.35rem/1 var(--serif)}
+.menu a{color:#a99fa1;text-decoration:none;padding-block:12px}
+.menu a:hover,.menu a[aria-current]{color:#fff}
+
+/* Entrada y trabajos */
+.entrada{padding:clamp(34px,4.4vw,60px) var(--lado) 0;text-align:center}
+h1{font:400 min(7.7vw,5.5rem)/1.06 var(--serif);letter-spacing:-.02em}
+h1 span{display:block;white-space:nowrap}
+.entrada p{max-width:46em;margin:20px auto 0;color:var(--suave);text-wrap:balance}
+.pildora{display:block;width:max-content;max-width:100%;margin:clamp(28px,3.2vw,42px) auto clamp(26px,2.6vw,36px);padding:14px 38px 16px;border:2.5px solid #fff;border-radius:99px;font:400 1.3rem/1.2 var(--serif)}
+/* Con esta separación, el horizontal mide exactamente lo mismo de alto que los verticales */
+.rejilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px clamp(12px,1.95vw,24px);align-items:start;text-align:left}
+.tarjeta{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.cuadro{position:relative;display:block;aspect-ratio:9/16;border-radius:var(--radio);overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff14}
+.cuadro video{height:100%;object-fit:cover}
+.cuadro i{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--rojo);transition:transform .2s}
+.cuadro svg{width:15px;height:17px;margin-left:3px}
+.tarjeta:hover .cuadro{box-shadow:0 0 0 3px var(--rojo),0 18px 60px #e3101f59}
+.tarjeta:hover i{transform:scale(1.14)}
+.tarjeta b{display:block;margin-top:14px;font:400 1.22rem/1.2 var(--serif)}
+.tarjeta small{display:block;margin-top:5px;font-size:14px;line-height:1.4;color:var(--suave)}
+.apaisada{grid-column:span 3}
+.apaisada .cuadro{aspect-ratio:16/9}
+.bajar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 34px;margin-top:52px}
+.bajar a{display:flex;align-items:center;gap:12px;min-height:48px;font:italic 800 1.1rem/1 Archivo,Arial,sans-serif;text-transform:uppercase;text-decoration:none}
+.bajar a svg{width:19px;height:25px;color:var(--rojo)}
+.bajar a:hover svg{transform:translateY(4px)}
+.bajar button{min-height:48px;padding:0;border:0;background:none;color:var(--suave);font-size:15px;text-decoration:underline;text-underline-offset:5px}
+
+/* Servicios */
+h2.grande{font:400 clamp(2.5rem,5.6vw,4.8rem)/1.03 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.servicios{margin-top:clamp(30px,4vw,56px)}
+.servicios li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px clamp(20px,5vw,72px);align-items:baseline;padding-block:26px;border-top:1px solid var(--linea)}
+.servicios h3{font:400 clamp(1.6rem,2.9vw,2.4rem)/1.1 var(--serif)}
+.servicios p{color:var(--suave)}
+
+/* Cómo trabajo */
+.criterio .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(36px,6vw,96px)}
+.nota{max-width:36em;margin-top:22px;color:var(--suave)}
+.criterio li{padding:24px 28px 26px;border-radius:var(--radio);background:#000000a6}
+.criterio li+li{margin-top:14px}
+.criterio h3{font:400 1.45rem/1.2 var(--serif)}
+.criterio li p{margin-top:8px;color:var(--suave)}
+
+/* Contacto */
+.contacto{margin-top:clamp(80px,11vw,160px);padding:clamp(64px,9vw,130px) var(--lado) 0;text-align:center;background:radial-gradient(90vw 120% at 50% 118%,#e3101f 0%,#b10a18 40%,#5c030cd9 70%,#0000 100%)}
+.contacto h2{font-size:clamp(3rem,9vw,7.6rem)}
+.contacto .nota{margin-inline:auto;color:#fff;font-size:1.1rem}
+.correo{display:inline-block;margin-top:34px;font:400 clamp(1.25rem,3.4vw,2.7rem)/1.2 var(--serif);overflow-wrap:anywhere;text-underline-offset:.18em;text-decoration-thickness:2px}
+.acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.boton{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:2.5px solid #fff;border-radius:99px;background:none;color:#fff;font-weight:600;text-decoration:none}
+.boton:hover,.boton.lleno{background:#fff;color:#a00614}
+.boton.lleno:hover{background:#1a0104;border-color:#1a0104;color:#fff}
+footer{padding:clamp(56px,8vw,110px) 0 28px;font-size:15px}
+
+/* Visor */
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#fff;background:radial-gradient(60vw 80vh at 84% 0%,#6d0410 0%,#0000 72%),#050203;overflow:auto;overscroll-behavior:contain}
+.visor{display:grid;grid-template-columns:auto minmax(0,460px);gap:clamp(24px,5vw,80px);justify-content:center;align-content:center;align-items:center;min-height:100%;padding:76px var(--lado) 32px}
+.visor .marco{height:min(calc(100svh - 120px),860px);aspect-ratio:9/16;border-radius:var(--radio);overflow:hidden;background:#000}
+.visor video{height:100%}
+.visor h2{font:400 clamp(2rem,3.4vw,3.1rem)/1.05 var(--serif);text-wrap:balance}
+.quien{margin-bottom:10px;color:var(--suave);font-weight:500}
+.visor .nota{margin-top:16px}
+.momentos{margin-top:22px}
+.momentos button{display:grid;grid-template-columns:2.9em 1fr;gap:10px;width:100%;min-height:48px;padding:11px 14px;border:0;border-top:1px solid var(--linea);background:none;text-align:left;font-size:16px;line-height:1.45}
+.momentos time{font-weight:600;font-variant-numeric:tabular-nums}
+.momentos button:hover{background:#ffffff14}
+.momentos [aria-current]{background:var(--rojo);border-color:transparent;border-radius:10px}
+.visor.horizontal{grid-template-columns:minmax(0,1080px);gap:26px}
+.horizontal .marco{height:auto;width:min(100%,calc((100svh - 370px)*16/9));min-width:min(100%,560px);margin-inline:auto;aspect-ratio:16/9}
+.horizontal .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 56px}
+.horizontal .momentos{margin:0}
+.barra{position:fixed;z-index:2;top:0;right:0;left:0;display:flex;justify-content:flex-end;gap:8px;padding:12px var(--lado);pointer-events:none}
+.barra button{pointer-events:auto;min-height:46px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#111;font-weight:600;font-size:15px}
+.barra button:hover{background:var(--rojo);color:#fff}
+
+@media (max-width:860px){
+  .servicios li,.criterio .ancho{grid-template-columns:minmax(0,1fr)}
+  .rejilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+  .apaisada{grid-column:1/-1}
+  .suelta{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:end}
+  .suelta b{margin:0}
+  .visor,.visor.horizontal{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px;padding-top:70px}
+  .visor .marco{height:min(66svh,680px);width:auto;max-width:100%;margin-inline:auto}
+  .horizontal .marco{height:auto;width:100%}
+  .horizontal .info{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .menu .ancho{flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding-top:10px}
+  .menu strong{flex-basis:100%}
+  .menu a{font-size:15px;padding-block:11px}
+  html{scroll-padding-top:100px}
+  .cuadro i{width:42px;height:42px;right:10px;bottom:10px}
+  .tarjeta b{font-size:1.08rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cuadro i{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Principal"><div class="ancho">
+  <strong>Ignacio Mesa</strong>
+  <a href="#trabajos">Trabajos</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#proceso">Proceso</a>
+  <a href="#contacto">Hablemos</a>
+</div></nav>
+
+<main>
+  <section class="entrada" id="trabajos">
+    <div class="ancho">
+      <h1><span>Tu contenido ya es bueno.</span> <span>Hagámoslo mejor.</span></h1>
+      <p>Soy Ignacio Mesa, editor de video. Hago reels, clips de podcast, motion graphics y videos para YouTube y anuncios, en español.</p>
+      <h2 class="pildora">Proyectos seleccionados</h2>
+      <div class="rejilla" id="rejilla"></div>
+      <div class="bajar">
+        <a href="#servicios">Sigue bajando <svg viewBox="0 0 19 25" aria-hidden="true"><path d="M6 0h7v13h6L9.5 25 0 13h6z" fill="currentColor"/></svg></a>
+        <button type="button" id="pausa">Pausar los adelantos</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda" id="servicios">
+    <div class="ancho">
+      <h2 class="grande">Qué puedo hacer con tu material</h2>
+      <ul class="servicios">
+        <li><h3>Reels, TikToks y Shorts</h3><p>De la grabación en bruto al video listo para subir: corte, ritmo, subtítulos, zooms, música y efectos.</p></li>
+        <li><h3>Clips de podcast</h3><p>Convierto entrevistas largas en piezas cortas, con el encuadre vertical centrado en quien habla.</p></li>
+        <li><h3>Motion graphics</h3><p>Animaciones por detrás, por delante o a pantalla completa, para explicar lo que cuesta entender solo con palabras.</p></li>
+        <li><h3>YouTube y anuncios</h3><p>Video horizontal con títulos animados, objetos 3D e imágenes de apoyo.</p></li>
+        <li><h3>B-roll y sonido</h3><p>Búsqueda de imágenes para cada frase, mezcla de voz y música, y efectos en los momentos que los piden.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="banda criterio" id="proceso">
+    <div class="ancho">
+      <div>
+        <h2 class="grande">Cómo decido cada corte</h2>
+        <p class="nota">He editado para médicos, divulgadores, podcasts, speakers, coaches y estudios de reformas, con proyectos de España, Puerto Rico, Miami y México, entre muchos otros. Los estilos cambian, esto no.</p>
+      </div>
+      <ul>
+        <li><h3>Primero, el estilo de quien habla</h3><p>Hay videos que piden títulos enormes y otros que funcionan mejor sin una letra en pantalla. Empiezo por las referencias de cada marca.</p></li>
+        <li><h3>La imagen muestra lo que se dice</h3><p>El b-roll entra con la primera palabra de una idea y sale con la última. Si no encuentro una toma que corresponda, dejo a la persona en cámara.</p></li>
+        <li><h3>Ningún plano aparece por accidente</h3><p>Reviso el video corte por corte para que no quede un cuadro suelto ni un resto de otra toma.</p></li>
+        <li><h3>La voz se entiende siempre</h3><p>La música y los efectos van por debajo del habla, y las frases quedan parejas entre sí.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="ancho">
+      <h2 class="grande">Mándame tu video</h2>
+      <p class="nota">Cuéntame qué grabaste, dónde lo vas a publicar y, si tienes, un video cuyo estilo te guste.</p>
+      <a class="correo" id="correo" href="#contacto"></a>
+      <div class="acciones">
+        <a class="boton lleno" id="whatsapp" hidden target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+        <button class="boton" id="copiar" type="button">Copiar el correo</button>
+        <a class="boton" id="instagram" hidden target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <footer>Ignacio Mesa, editor de video</footer>
+    </div>
+  </section>
+</main>
+
+<dialog id="visor" aria-labelledby="v-titulo">
+  <div class="barra">
+    <button type="button" id="antes">Anterior</button>
+    <button type="button" id="despues">Siguiente</button>
+    <button type="button" id="cerrar">Cerrar</button>
+  </div>
+  <div class="visor">
+    <div class="marco"><video id="video" controls playsinline></video></div>
+    <div class="info">
+      <div><p class="quien" id="v-quien"></p><h2 id="v-titulo"></h2><p class="nota" id="v-nota"></p></div>
+      <ol class="momentos" id="v-momentos"></ol>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+/* ===== TUS DATOS: cambia solo esto =====
+   Lo que quede vacío ('') no aparece en la página. */
+const CONTACTO = {
+  correo: 'ignacionahuelmesa@gmail.com',
+  whatsapp: '5492612528741',   // solo números; los celulares de Argentina llevan un 9 después del 54
+  instagram: ''   // tu usuario, sin @
+};
+
+/* ===== TUS TRABAJOS, en el orden en que aparecen =====
+   Cada id usa tres archivos de la carpeta media: id.mp4, id.jpg y previa-id.mp4
+   momentos: [segundo, texto] */
+const PIEZAS = [
+  { id:'yan', quien:'Ronald, especialista de ventas', titulo:'El Revuelto, botón por botón',
+    nota:'Un recorrido de casi dos minutos por un Lamborghini híbrido. Los datos entran en azul y cada explicación viene con la toma de lo que nombra.',
+    momentos:[
+      [0.2,'Las palabras clave entran desenfocadas y en azul'],
+      [9.3,'Los 1001 caballos aparecen sobre el auto en movimiento'],
+      [18.4,'La puerta se abre en primer plano mientras lo explica'],
+      [28.6,'Pantalla partida: él arriba y el volante abajo'],
+      [33,'Cada botón se ve de cerca cuando lo nombra']]},
+  { id:'conciencia', quien:'Javier Botía, mentalista', titulo:'Una idea abstracta que se ve',
+    nota:'Habla de la conciencia sentado frente a un micrófono. Las animaciones dibujan cada frase alrededor de él y, por momentos, ocupan todo el cuadro.',
+    momentos:[
+      [0,'Las ondas se mueven por detrás de él'],
+      [2.4,'Una línea recorre su silueta y se expande'],
+      [3.9,'La imagen pasa a silueta y aparece el pulso'],
+      [5.2,'Corazón, pulmones y cerebro se apagan como interruptores'],
+      [10.7,'Su retrato se vuelve un punto dentro de una red']]},
+  { id:'libertad', quien:'Will Luxury, venta de autos', titulo:'De la oficina a la libertad',
+    nota:'Cuenta cómo dejó de tener jefe. La oficina se ve fría y oscura, y los títulos amarillos marcan el cambio.',
+    momentos:[
+      [2,'Un destello abre la secuencia de la oficina'],
+      [23.2,'Título apilado con la frase más importante'],
+      [25.4,'Un reloj 3D se asoma por detrás de él'],
+      [27.2,'La escena del jefe ocupa el fondo mientras habla'],
+      [38.4,'La palabra para comentar queda fija hasta el final']]},
+  { id:'lamborghini', quien:'Ronald, especialista de ventas', titulo:'Un Lamborghini explicado a tu mamá',
+    nota:'Un reel de humor armado sobre tres letras: S, T y O. Cada una aparece en grande cuando él la señala en el auto.',
+    momentos:[
+      [2.4,'El nombre del modelo entra con su propia tipografía'],
+      [6,'La S cae justo donde apunta el dedo'],
+      [11.4,'La T repite el recurso y sostiene el chiste'],
+      [16.6,'Un barrido lleva del patio al interior del auto'],
+      [25.6,'El pedido final queda destacado en amarillo']]},
+  { id:'anuncios', quien:'Video horizontal sobre anuncios en Meta', titulo:'Un minuto para que se queden', horizontal:true,
+    nota:'La apertura de un video largo tiene que prometer algo y sostener la atención. Los títulos y los objetos dorados salen de los colores del propio estudio.',
+    momentos:[
+      [1.8,'El reloj aparece cuando habla de no perder tiempo'],
+      [4.3,'Título a pantalla completa con objetos 3D'],
+      [13.8,'El texto pasa por detrás de su cabeza'],
+      [28.5,'Las cifras entran de a una'],
+      [54.3,'Una escena con profundidad para su especialidad']]},
+  { id:'algoritmo', quien:'Javier Botía, mentalista', titulo:'Tu algoritmo te conoce', suelta:true,
+    nota:'Aquí casi todo el trabajo está en la palabra. Pocos recursos, bien puestos, para que la historia llegue entera al remate.',
+    momentos:[
+      [0.8,'Las palabras se enfocan cuando él las dice'],
+      [3.2,'«Red flags» cambia de letra y de color'],
+      [10,'El subtítulo baja con él cuando se inclina'],
+      [11.8,'La palabra clave crece y se queda sola'],
+      [33,'El remate corta al plano abierto']]}
+];
+
+const $ = (s, d = document) => d.querySelector(s);
+const reloj = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Tarjetas con adelanto mudo */
+$('#rejilla').innerHTML = PIEZAS.map((p, i) => `<button type="button" class="tarjeta ${p.horizontal ? 'apaisada' : p.suelta ? 'suelta' : ''}" data-i="${i}" aria-label="Ver con sonido: ${p.titulo}. ${p.quien}">
+  <span class="cuadro"><video src="media/previa-${p.id}.mp4" poster="media/${p.id}.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z" fill="#fff"/></svg></i></span>
+  <span><b>${p.titulo}</b><small>${p.quien}</small></span></button>`).join('');
+
+const tarjetas = [...document.querySelectorAll('.tarjeta')], visor = $('#visor'), pausa = $('#pausa');
+const aLaVista = new Set();
+let mover = true;   // los adelantos arrancan solos; el botón los pausa
+const refrescar = () => {
+  for (const t of tarjetas) {
+    const v = $('video', t);
+    if (!visor.open && (mover ? aLaVista.has(t) : t.matches(':hover,:focus-visible'))) v.play().catch(() => {});
+    else v.pause();
+  }
+  pausa.textContent = mover ? 'Pausar los adelantos' : 'Reproducir los adelantos';
+};
+const ojo = new IntersectionObserver(es => {
+  for (const e of es) e.isIntersecting ? aLaVista.add(e.target) : aLaVista.delete(e.target);
+  refrescar();
+}, { threshold: .25 });
+for (const t of tarjetas) {
+  $('video', t).muted = true;
+  ojo.observe(t);
+  t.onpointerenter = t.onpointerleave = t.onfocus = t.onblur = refrescar;
+  t.onclick = () => abrir(+t.dataset.i);
+}
+// Si el celular bloquea el arranque automático (ahorro de batería), empiezan con el primer toque
+addEventListener('pointerdown', refrescar, { once: true });
+pausa.onclick = () => { mover = !mover; refrescar(); };
+
+/* Visor con sonido y momentos */
+const video = $('#video'), lista = $('#v-momentos');
+let actual = 0, botones = [];
+function abrir(i) {
+  actual = (i + PIEZAS.length) % PIEZAS.length;
+  const p = PIEZAS[actual];
+  $('.visor').classList.toggle('horizontal', !!p.horizontal);
+  $('#v-quien').textContent = p.quien;
+  $('#v-titulo').textContent = p.titulo;
+  $('#v-nota').textContent = p.nota;
+  lista.innerHTML = p.momentos.map(([s, t]) => `<li><button type="button" data-s="${s}"><time>${reloj(s)}</time><span>${t}</span></button></li>`).join('');
+  botones = [...lista.querySelectorAll('button')];
+  for (const b of botones) b.onclick = () => saltar(+b.dataset.s);
+  video.poster = `media/${p.id}.jpg`;
+  video.src = `media/${p.id}.mp4`;
+  if (!visor.open) { visor.showModal(); document.documentElement.style.overflow = 'hidden'; }
+  visor.scrollTop = 0;
+  refrescar();
+  video.play().catch(() => {});
+}
+function saltar(s) {
+  if (video.readyState) video.currentTime = s;
+  else video.addEventListener('loadedmetadata', () => { video.currentTime = s; }, { once: true });
+  video.play().catch(() => {});
+  if ($('.marco').getBoundingClientRect().top < 0) visor.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' });
+}
+video.ontimeupdate = () => {
+  const b0 = botones.filter(b => +b.dataset.s <= video.currentTime + .05).pop();
+  for (const b of botones) b === b0 ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+};
+$('#antes').onclick = () => abrir(actual - 1);
+$('#despues').onclick = () => abrir(actual + 1);
+$('#cerrar').onclick = () => { visor.close(); limpiar(); };
+visor.onclose = () => { if (!visor.open) limpiar(); };
+function limpiar() {
+  if (!video.hasAttribute('src')) return;
+  video.pause(); video.removeAttribute('src'); video.load();
+  document.documentElement.style.overflow = '';
+  tarjetas[actual].focus({ preventScroll: true });
+  refrescar();
+}
+
+/* Menú: marca la sección que se está viendo */
+const enlaces = [...document.querySelectorAll('.menu a')], secciones = enlaces.map(a => $(a.hash));
+const marcar = () => {
+  const alFinal = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const n = alFinal ? secciones.length - 1 : Math.max(0, secciones.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * .4));
+  enlaces.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+};
+addEventListener('scroll', marcar, { passive: true });
+marcar();
+
+/* Contacto */
+const correo = $('#correo'), copiar = $('#copiar');
+if (CONTACTO.correo) {
+  correo.textContent = CONTACTO.correo;
+  correo.href = 'mailto:' + CONTACTO.correo + '?subject=' + encodeURIComponent('Quiero editar un video');
+  copiar.onclick = async () => {
+    try { await navigator.clipboard.writeText(CONTACTO.correo); copiar.textContent = 'Correo copiado'; }
+    catch { getSelection().selectAllChildren(correo); copiar.textContent = 'Selecciona y copia'; }
+    setTimeout(() => { copiar.textContent = 'Copiar el correo'; }, 2200);
+  };
+} else { correo.hidden = copiar.hidden = true; }
+if (CONTACTO.whatsapp) { const a = $('#whatsapp'); a.href = 'https://wa.me/' + CONTACTO.whatsapp.replace(/\D/g, ''); a.hidden = false; }
+if (CONTACTO.instagram) { const a = $('#instagram'); a.href = 'https://www.instagram.com/' + encodeURIComponent(CONTACTO.instagram.replace('@', '')); a.hidden = false; }
+}
+</script>
+</body>
+</html>
