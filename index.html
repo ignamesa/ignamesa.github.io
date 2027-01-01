@@ -294,13 +294,17 @@ const PIEZAS = [
       [33,'El remate corta al plano abierto']]}
 ];
 
+/* Al cambiar cualquier archivo de media, sube este número: así nadie ve la copia vieja guardada en su navegador */
+const VERSION = 4;
+const archivo = nombre => `media/${nombre}?v=${VERSION}`;
+
 const $ = (s, d = document) => d.querySelector(s);
 const reloj = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* Tarjetas con adelanto mudo */
 $('#rejilla').innerHTML = PIEZAS.map((p, i) => `<button type="button" class="tarjeta ${p.horizontal ? 'apaisada' : p.suelta ? 'suelta' : ''}" data-i="${i}" aria-label="Ver con sonido: ${p.titulo}. ${p.quien}">
-  <span class="cuadro"><video src="media/previa-${p.id}.mp4" poster="media/${p.id}.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z" fill="#fff"/></svg></i></span>
+  <span class="cuadro"><video src="${archivo(`previa-${p.id}.mp4`)}" poster="${archivo(`${p.id}.jpg`)}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z" fill="#fff"/></svg></i></span>
   <span><b>${p.titulo}</b><small>${p.quien}</small></span></button>`).join('');
 
 const tarjetas = [...document.querySelectorAll('.tarjeta')], visor = $('#visor'), pausa = $('#pausa');
@@ -341,8 +345,8 @@ function abrir(i) {
   lista.innerHTML = p.momentos.map(([s, t]) => `<li><button type="button" data-s="${s}"><time>${reloj(s)}</time><span>${t}</span></button></li>`).join('');
   botones = [...lista.querySelectorAll('button')];
   for (const b of botones) b.onclick = () => saltar(+b.dataset.s);
-  video.poster = `media/${p.id}.jpg`;
-  video.src = `media/${p.id}.mp4`;
+  video.poster = archivo(`${p.id}.jpg`);
+  video.src = archivo(`${p.id}.mp4`);
   if (!visor.open) { visor.showModal(); document.documentElement.style.overflow = 'hidden'; }
   visor.scrollTop = 0;
   refrescar();
